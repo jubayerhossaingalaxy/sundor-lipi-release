@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundor Lipi — Privacy Policy</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1c1c28}h1{color:#6236ff}a{color:#6236ff}</style>
+</head><body>
+<h1>Sundor Lipi — Privacy Policy</h1>
+<p><em>Last updated: 2026-12-31 · Applies to Sundor Lipi version 1.1.0 (Microsoft Edge / Chromium / Firefox)</em></p>
+<h2>Summary</h2>
+<p>Sundor Lipi does not collect, transmit, sell, or share any personal data.</p>
+<p>It makes <strong>zero network requests</strong> at runtime. Everything it stores stays</p>
+<p>on your own device, in the extension&#x27;s local storage.</p>
+<h2>What the extension accesses, and why</h2>
+<p>To apply a Bangla font, the extension must find Bangla text on the page you</p>
+<p>are viewing. A content script therefore <strong>reads page text in memory</strong> on</p>
+<p>websites you visit (including frames) and checks whether it contains Bangla</p>
+<p>characters. This processing happens entirely on your device:</p>
+<ul>
+<li>Page content is <strong>never stored</strong> and <strong>never transmitted</strong> anywhere.</li>
+<li>No browsing history is collected. The only site-related information ever</li>
+</ul>
+<p>  saved is the <strong>hostname</strong> (for example <code>example.com</code>) of a site where you</p>
+<p>  personally chose a font, a text size, or pause — so the extension can</p>
+<p>  remember your choice for that site. Hostnames are stored only on your</p>
+<p>  device and are never sent anywhere.</p>
+<h2>What is stored on your device</h2>
+<p>In the browser&#x27;s extension local storage (<code>storage.local</code>) only:</p>
+<ul>
+<li>Your font preferences: global default font, per-site font / text-size /</li>
+</ul>
+<p>  pause choices (keyed by hostname), and theme choice.</p>
+<ul>
+<li>Custom fonts you import yourself (up to 3 font files, stored as data on</li>
+</ul>
+<p>  your device so they can be applied on pages).</p>
+<ul>
+<li>A schema version marker used for settings migration.</li>
+</ul>
+<p>Nothing is synced to a browser account (<code>storage.sync</code> is not used), and</p>
+<p>there are no cookies, no analytics, no telemetry, no advertising SDKs, and</p>
+<p>no tracking or fingerprinting.</p>
+<h2>Network requests</h2>
+<p>None. All fonts are bundled inside the extension package. The only time a</p>
+<p>web page opens is when you personally click a menu link (for example</p>
+<p>&quot;Follow on Facebook&quot;), which opens that site in a new tab like any link.</p>
+<h2>Permissions</h2>
+<ul>
+<li><code>storage</code> — the only permission; used for the on-device preferences above.</li>
+<li>Content script on all websites — required so Bangla text can be styled on</li>
+</ul>
+<p>  any site you visit; it only reads text in memory to detect Bangla and</p>
+<p>  applies the font you chose.</p>
+<h2>Your control / data deletion</h2>
+<ul>
+<li><strong>Clear Data</strong> in the extension menu deletes all stored preferences and</li>
+</ul>
+<p>  imported custom fonts immediately.</p>
+<ul>
+<li><strong>Reset This Site / Reset All Sites</strong> remove per-site choices.</li>
+<li>Uninstalling the extension removes its local storage.</li>
+<li>Settings <strong>export</strong> creates a JSON file only when you click Export; note</li>
+</ul>
+<p>  it contains the hostnames you customized, so share it only with people</p>
+<p>  you trust. Import reads a file you choose; nothing is uploaded.</p>
+<h2>Children</h2>
+<p>The extension does not knowingly collect any data from anyone, including</p>
+<p>children.</p>
+<h2>Changes</h2>
+<p>If a future version changes any of the above, this policy will be updated</p>
+<p>before that version is released, and the change will be described in the</p>
+<p>release notes.</p>
+<h2>Contact</h2>
+<p>Support contact: <a href="https://www.facebook.com/iamjubayerhossainpk/">https://www.facebook.com/iamjubayerhossainpk/</a></p>
+</body></html>
