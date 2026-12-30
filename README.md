@@ -2,10 +2,6 @@
 
 Release packages for **Sundor Lipi - Beautiful Bangla Fonts** (Microsoft Edge extension).
 
-- Source: https://github.com/jubayerhossaindev/sundor-lipi
-- CI mirror: https://github.com/jubayerhossaingalaxy/sundor-lipi-test
-- Privacy policy: https://jubayerhossaingalaxy.github.io/sundor-lipi-test/privacy-policy.html
-
 ## CI/CD upload to Edge Add-ons
 
 Workflow: `.github/workflows/release-edge.yml`
