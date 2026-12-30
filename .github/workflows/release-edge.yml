@@ -1,0 +1,42 @@
+name: Upload release to Edge Add-ons
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload (for example v1.1.0)"
+        type: string
+        required: true
+        default: "v1.1.0"
+      publish:
+        description: "Submit for certification after upload"
+        type: boolean
+        default: true
+      notes:
+        description: "Notes for certification"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Download release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.tag }}" --pattern "sundor-lipi-edge-*.zip" --output sundor-lipi-edge.zip && sha256sum sundor-lipi-edge.zip
+      - name: Upload and publish via Edge Add-ons API
+        env:
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          EDGE_PUBLISH: ${{ inputs.publish }}
+          EDGE_RELEASE_NOTES: ${{ inputs.notes }}
+        run: node scripts/publish-edge.mjs sundor-lipi-edge.zip
