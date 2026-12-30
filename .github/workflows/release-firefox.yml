@@ -1,0 +1,50 @@
+name: Upload release to Firefox Add-ons
+
+# CI/CD upload via AMO API (web-ext sign, listed channel).
+# Required repository secrets (from addons.mozilla.org Developer Hub > API Keys):
+#   AMO_JWT_ISSUER  - API key (issuer)
+#   AMO_JWT_SECRET  - API secret
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload (for example v1.1.0)"
+        type: string
+        required: true
+        default: "v1.1.0"
+      dry_run:
+        description: "Only check secrets and download, do not upload"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Download Firefox release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "${{ inputs.tag }}" --pattern "sundor-lipi-firefox-*.zip" --output sundor-lipi-firefox.zip && sha256sum sundor-lipi-firefox.zip && mkdir -p ext && unzip -qo sundor-lipi-firefox.zip -d ext && ls ext/manifest.json
+      - name: Check secrets are present (values never printed)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          missing=0
+          for name in AMO_JWT_ISSUER AMO_JWT_SECRET; do
+            if [ -z "${!name}" ]; then echo "MISSING secret: $name"; missing=1; else echo "OK secret present: $name"; fi
+          done
+          if [ "$missing" = 1 ]; then echo "Add the missing secrets in Settings > Secrets and variables > Actions"; exit 1; fi
+      - name: Sign and submit via AMO API
+        if: ${{ !inputs.dry_run }}
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: npx -y web-ext sign --source-dir ext --channel listed --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
