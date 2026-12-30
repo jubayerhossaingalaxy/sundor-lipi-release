@@ -16,6 +16,10 @@ on:
         description: "Notes for certification"
         type: string
         default: ""
+      dry_run:
+        description: "Only check secrets and download, do not upload"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,7 +36,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download "${{ inputs.tag }}" --pattern "sundor-lipi-edge-*.zip" --output sundor-lipi-edge.zip && sha256sum sundor-lipi-edge.zip
+      - name: Check secrets are present (values never printed)
+        env:
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+        run: |
+          missing=0
+          for name in EDGE_PRODUCT_ID EDGE_CLIENT_ID EDGE_API_KEY; do
+            if [ -z "${!name}" ]; then echo "MISSING secret: $name"; missing=1; else echo "OK secret present: $name"; fi
+          done
+          if [ "$missing" = 1 ]; then echo "Add the missing secrets in Settings > Secrets and variables > Actions"; exit 1; fi
       - name: Upload and publish via Edge Add-ons API
+        if: ${{ !inputs.dry_run }}
         env:
           EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
           EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
